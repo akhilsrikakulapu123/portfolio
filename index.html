@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhil Srikakulapu | Embedded Systems Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg:#0b0b12;
+    --card:#151520;
+    --primary:#8b5cf6;
+    --secondary:#a78bfa;
+    --text:#f5f5f5;
+    --muted:#a1a1aa;
+    --border:rgba(255,255,255,.08);
+}
+.light{
+    --bg:#fafafa;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+html{
+    scroll-behavior:smooth;
+}
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(12px);
+    background:rgba(10,10,15,.8);
+    border-bottom:1px solid var(--border);
+}
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    padding:16px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{
+    font-size:1.2rem;
+    font-weight:800;
+    color:var(--primary);
+}
+.nav-links{
+    display:flex;
+    gap:24px;
+}
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+}
+.toggle{
+    cursor:pointer;
+    border:none;
+    padding:10px 16px;
+    border-radius:999px;
+    background:var(--primary);
+    color:white;
+}
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:90px 24px;
+}
+.hero{
+    min-height:90vh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+.hero h1{
+    font-size:4rem;
+    line-height:1.1;
+}
+.hero span{
+    color:var(--primary);
+}
+.hero p{
+    margin:20px 0;
+    color:var(--muted);
+    line-height:1.8;
+}
+.btn{
+    display:inline-block;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    padding:14px 26px;
+    border-radius:12px;
+    margin-right:12px;
+}
+.profile{
+    text-align:center;
+}
+.profile img{
+    width:340px;
+    height:340px;
+    object-fit:cover;
+    border-radius:30px;
+    border:3px solid var(--primary);
+    box-shadow:0 0 40px rgba(139,92,246,.4);
+}
+.title{
+    font-size:2.2rem;
+    margin-bottom:30px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+}
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:24px;
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-6px);
+}
+.card h3{
+    margin-bottom:12px;
+    color:var(--primary);
+}
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+.skill{
+    padding:10px 16px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:999px;
+}
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+.timeline-item{
+    background:var(--card);
+    padding:24px;
+    border-radius:20px;
+    border:1px solid var(--border);
+}
+.timeline-item h3{
+    color:var(--primary);
+}
+footer{
+    text-align:center;
+    padding:40px;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+}
+.hidden{
+    opacity:0;
+    transform:translateY(30px);
+    transition:all .7s ease;
+}
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+@media(max-width:900px){
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+    .hero h1{
+        font-size:2.8rem;
+    }
+    .profile img{
+        width:260px;
+        height:260px;
+    }
+    .nav-links{
+        display:none;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+<div class="nav-container">
+<div class="logo">Akhil.</div>
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</div>
+<button class="toggle" onclick="toggleMode()">🌙</button>
+</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Akhil <span>Srikakulapu</span></h1>
+<h2>Embedded Systems Engineer</h2>
+<p>
+Passionate Embedded Systems and Electronics Engineer with hands-on experience in microcontrollers, IoT systems, AI applications, and digital design. I enjoy building practical solutions that combine hardware and software to solve real-world problems.
+</p>
+<a class="btn" href="#projects">View Projects</a>
+<a class="btn" href="#contact">Contact Me</a>
+</div>
+
+<div class="profile">
+<img src="profile.jpg" alt="Akhil Srikakulapu">
+</div>
+</section>
+
+<section id="about" class="hidden">
+<h2 class="title">About Me</h2>
+<div class="card">
+<p>
+I am currently pursuing a B.Tech in Electronics & Communication Engineering at Vignan's Institute of Information Technology. My interests include Embedded Systems, IoT, Artificial Intelligence, Digital Design, and Software Development. I enjoy creating innovative projects that bridge hardware and software technologies.
+</p>
+</div>
+</section>
+
+<section id="experience" class="hidden">
+<h2 class="title">Experience</h2>
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>Artificial Intelligence Intern — CODTECH IT Solutions</h3>
+<p>Jun 2025 – Jul 2025</p>
+<ul>
+<li>Built AI-based projects using machine learning workflows.</li>
+<li>Gained industry exposure to real-world AI applications.</li>
+<li>Worked on practical problem-solving and model implementation.</li>
+</ul>
+</div>
+
+<div class="timeline-item">
+<h3>Embedded Systems Designer — Microlink Information Technologies</h3>
+<p>Nov 2023 – May 2024</p>
+<ul>
+<li>Developed embedded systems using microcontrollers.</li>
+<li>Worked on hardware interfacing and embedded programming.</li>
+<li>Applied industry-level development and debugging practices.</li>
+</ul>
+</div>
+
+<div class="timeline-item">
+<h3>Embedded Systems Trainee — Emertxe IT Institute</h3>
+<p>Dec 2025 – Jan 2026</p>
+<ul>
+<li>Worked with PIC16F877A microcontroller architecture.</li>
+<li>Performed hardware interfacing and debugging.</li>
+<li>Learned embedded development workflows.</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<section id="projects" class="hidden">
+<h2 class="title">Projects</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Restaurant Website</h3>
+<p>
+Built and deployed a full-stack restaurant application with dynamic menu filtering, responsive UI, customer feedback system, and multiple pages.
+</p>
+</div>
+
+<div class="card">
+<h3>Quantum Cellular Automata Adders</h3>
+<p>
+Designed Ladner-Fischer and Kogge-Stone parallel prefix adders using Verilog and QCA concepts while reducing hardware complexity.
+</p>
+</div>
+
+<div class="card">
+<h3>GPS-Denied Navigation System</h3>
+<p>
+Developed an ESP32-based navigation device using MPU6050, Magnetometer, OLED display, and buzzer for location guidance without GPS.
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="skills" class="hidden">
+<h2 class="title">Skills</h2>
+<div class="skills">
+<div class="skill">C</div>
+<div class="skill">Python</div>
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Embedded Systems</div>
+<div class="skill">Microcontrollers</div>
+<div class="skill">ESP32</div>
+<div class="skill">PIC16F877A</div>
+<div class="skill">IoT</div>
+<div class="skill">Verilog</div>
+<div class="skill">Digital Design</div>
+<div class="skill">VS Code</div>
+<div class="skill">keil Uvision</div>
+<div class="skill">MP lab IDE</div>
+<div class="skill">Arduino IDE</div>
+<div class="skill">Xilinx ISE</div>
+<div class="skill">DSCH</div>
+<div class="skill">Vivado</div>
+<div class="skill">Microwind</div>
+<div class="skill">Microcontroller Programming</div>
+<div class="skill">Data Structures</div>
+<div class="skill">Problem Solving</div>
+</div>
+</section>
+
+<section id="education" class="hidden">
+<h2 class="title">Education</h2>
+
+<div class="grid">
+<div class="card">
+<h3>B.Tech in ECE</h3>
+<p>Vignan's Institute of Information Technology</p>
+<p>2024 – 2027</p>
+<p>CGPA: 8.83</p>
+</div>
+
+<div class="card">
+<h3>Diploma in ECE</h3>
+<p>BVC Institute of Technology & Sciences</p>
+<p>2021 – 2024</p>
+<p>Percentage: 90%</p>
+</div>
+</div>
+</section>
+
+<section id="contact" class="hidden">
+<h2 class="title">Contact</h2>
+
+<div class="card">
+<p><strong>Email:</strong> Akhilsrikakulapu2005@gmail.com</p>
+<p><strong>Location:</strong> Andhra Pradesh, India</p>
+<p><strong>LinkedIn:</strong> https://www.linkedin.com/in/akhil-srikakulapu-bb852b353/</p>
+<p><strong>Phone:</strong> +91 7013422889</p>
+</div>
+
+</section>
+
+<footer>
+© 2026 Akhil Srikakulapu • Embedded Systems Engineer
+</footer>
+
+<script>
+function toggleMode(){
+document.body.classList.toggle('light');
+}
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+},{threshold:0.15});
+
+document.querySelectorAll('.hidden').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
